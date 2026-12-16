@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f2eb">
+    <meta name="description" content="RAE DE CUIR? product administration.">
+    <title>Studio — RAE DE CUIR?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="supabase-config.js"></script>
+    <script src="theme.js" defer></script>
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="wordmark" href="index.html">RAE DE CUIR<span>?</span></a>
+      <div class="admin-header-actions">
+        <a class="back-to-shop" href="index.html">View storefront <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">◐ <span>Dark</span></button>
+        <button class="signout-button" id="admin-signout" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+    <main class="admin-main">
+      <section class="admin-welcome">
+        <p class="eyebrow">The studio</p>
+        <h1>Make good things.</h1>
+        <p>Manage the pieces in your collection.</p>
+      </section>
+      <div class="admin-status" id="admin-status" role="status" aria-live="polite">
+        Checking admin access…
+      </div>
+      <section class="admin-workspace" id="admin-workspace" hidden>
+        <section class="admin-card product-editor">
+          <div class="admin-card-heading">
+            <div><p class="eyebrow">The catalogue</p><h2 id="editor-title">Add a piece</h2></div>
+            <span class="admin-lock">Admin only</span>
+          </div>
+          <form id="product-form" class="product-form">
+            <input name="id" type="hidden">
+            <label>Product name<input name="name" required minlength="2" maxlength="120" placeholder="e.g. The Everyday Tote"></label>
+            <label>Category<input name="category" required minlength="2" maxlength="60" list="category-suggestions" placeholder="e.g. Bags"><datalist id="category-suggestions"><option value="Bags"><option value="Small leather"><option value="Everyday finds"></datalist></label>
+            <label>Description<textarea name="description" rows="3" maxlength="2000" placeholder="A short description"></textarea></label>
+            <div class="form-pair">
+              <label>Price (NGN)<input name="price" type="number" min="1" step="1" required placeholder="e.g. 148000"></label>
+              <label>Inventory<input name="inventory" type="number" min="0" step="1" required value="0"></label>
+            </div>
+            <label>Image URL<input name="image_url" type="url" pattern="https://.*" required placeholder="https://…"><span class="field-help">Use an HTTPS image URL.</span></label>
+            <label>Image description<input name="alt_text" maxlength="200" placeholder="Describe the product image"></label>
+            <label>Badge <span class="field-help">Optional · e.g. Bestseller</span><input name="label" maxlength="40" placeholder="New, bestseller, etc."></label>
+            <label class="active-toggle"><input name="is_active" type="checkbox" checked><span>Visible in the storefront</span></label>
+            <p class="admin-form-feedback" id="product-form-feedback" role="status"></p>
+            <div class="editor-actions">
+              <button class="button button-dark" type="submit" id="save-product">Save product</button>
+              <button class="editor-cancel" id="cancel-edit" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+        <section class="admin-card catalog-manager">
+          <div class="admin-card-heading">
+            <div><p class="eyebrow">Your collection</p><h2>Products <span id="product-count">0</span></h2></div>
+            <button class="refresh-button" id="refresh-products" type="button">Refresh ↻</button>
+          </div>
+          <p class="catalog-help">Product changes are saved to Supabase. Only signed-in admins can change the catalogue.</p>
+          <div class="admin-product-list" id="admin-product-list"></div>
+        </section>
+      </section>
+      <section class="admin-signin-link">
+        <span>Not an admin?</span> <a href="account.html">Return to account sign-in</a>
+      </section>
+    </main>
+    <footer class="account-footer"><span>© 2026 RAE DE CUIR?</span><span>Private studio access</span></footer>
+  </body>
+</html>
